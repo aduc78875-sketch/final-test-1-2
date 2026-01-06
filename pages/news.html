@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Tức</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/news.css"> 
+    <link rel="stylesheet" href="../css/style.css"> 
+    <link rel="stylesheet" href="../css/common.css"> 
+    <link rel="stylesheet" href="../css/toast.css">
+    <link rel="icon" type="image/png" href="../picture/logo.png">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="#">
+                    <img src="../picture/logo.png" alt="4Dreamer" class="logo-img" onerror="this.style.display='none'"> 
+                    <span class="brand-name">4DreamerCoffee</span>
+                </a>
+            </div>
+
+            <nav class="desktop-nav">
+                <a href="../index.html">Trang Chủ</a>
+                <a href="../pages/shop.html">Cửa Hàng</a>
+                <a href="../pages/news.html" class="text-gold">Tin Tức</a>
+                <a href="../pages/contact.html">Liên Hệ</a>
+            </nav>
+
+            <div class="header-actions">
+                <div id="auth-buttons" style="gap: 15px; align-items: center;">
+                    <a href="../pages/signin.html" class="btn-login">Đăng nhập</a>
+                    <a href="../pages/signup.html" class="btn-signup">Đăng ký</a>
+                </div>
+
+                <div id="user-info" class="user-account">
+                    <div class="user-profile-badge">
+                        <div class="avatar-circle">
+                            <span id="user-initial">U</span> 
+                        </div>
+                        <div class="user-meta">
+                            <span class="welcome-text">Xin chào,</span>
+                            <span id="user-name" class="user-name-text">User</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    </div>
+
+                    <div class="dropdown-menu">
+                        <ul class="d-links">
+                            <li>
+                                <a href="../pages/profile.html">
+                                    <i class="fa-regular fa-user"></i> Hồ sơ cá nhân
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../pages/orders.html">
+                                    <i class="fa-solid fa-receipt"></i> Đơn mua
+                                </a>
+                            </li>
+                            
+                            <li class="divider"></li> <li>
+                                <a href="#" onclick="logout()" style="color: #c9493d;">
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <label for="menu-toggle" class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+    
+    <div class="mobile-menu-overlay"></div>
+    
+    <div class="mobile-menu-container">
+        <div class="menu-header">
+            <span class="mobile-logo-text">4Dreamer</span>
+            <label for="menu-toggle" class="close-menu"><i class="fa-solid fa-xmark"></i></label>
+        </div>
+        <ul class="mobile-list">
+            <li><a href="../index.html">Trang Chủ</a></li>
+            <li><a href="../pages/shop.html">Cửa Hàng</a></li>
+            <li><a href="../pages/news.html">Tin Tức</a></li>
+            <li><a href="../pages/contact.html">Liên hệ</a></li>
+        </ul>
+        <div class="mobile-auth-group">
+            <a href="../pages/signin.html" class="btn-m-login">Đăng Nhập</a>
+            <a href="../pages/signup.html" class="btn-m-signup">Đăng Ký</a>
+        </div>
+    </div>
+    <section class="page-banner">
+        <h1 class="animate-up">Tin Tức & Sự Kiện</h1>
+        <p class="animate-up delay-1">Những câu chuyện đầy cảm hứng bên ly cà phê</p>
+    </section>
+
+    <section id="news" class="common-section news-section" style="padding-top: 0;">
+        <div class="container">
+            
+            <!-- Search Bar Container -->
+            <div class="news-controls-container">
+                <div class="search-bar-container">
+                    <input type="text" id="news-search" placeholder="Tìm kiếm bài viết, sự kiện...">
+                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+
+            <!-- News Grid Container -->
+            <div class="news-grid-wrapper">
+                <div class="grid-container col-3" id="news-grid">
+                </div>
+            </div>
+
+            <!-- Pagination Container -->
+            <div class="pagination-container">
+                <nav class="pagination" id="pagination-nav">
+                    <button class="page-btn prev-btn" id="prev-btn"><i class="fa-solid fa-angle-left"></i></button>
+                    <div class="page-numbers" id="page-numbers"></div>
+                    <button class="page-btn next-btn" id="next-btn"><i class="fa-solid fa-angle-right"></i></button>
+                </nav>
+            </div>
+
+        </div> 
+    </section>
+
+    <section id="contact-sub" class="contact-section-bg" style="padding: 60px 20px;">
+        <div class="overlay-dark"></div>
+        <div class="form-box relative-z" style="max-width: 500px; padding: 30px;">
+            <h2 class="form-head" style="font-size: 20px;">Đăng Ký Nhận Tin</h2>
+            <form id="newsletter-form" class="main-form">
+                <div class="input-row full"><input type="email" placeholder="Nhập email của bạn..." required></div>
+                <button type="submit" class="submit-btn">Đăng Ký</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-block">
+                <h3>4DreamerCoffee</h3>
+                <p style="margin-bottom: 15px;">Đăng ký nhận tin để không bỏ lỡ những ưu đãi ngọt ngào nhất từ chúng tôi.</p>
+                
+                <form class="footer-newsletter">
+                    <input type="email" placeholder="Email của bạn...">
+                    <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-block">
+                <h3>Giờ Mở Cửa</h3>
+                <ul class="footer-links">
+                    <li><span>Thứ 2 - Thứ 6:</span> <span class="text-gold">07:00 - 22:00</span></li>
+                    <li><span>Thứ 7 - CN:</span> <span class="text-gold">08:00 - 23:00</span></li>
+                    <li><span>Ngày Lễ:</span> <span class="text-gold">Mở cửa cả ngày</span></li>
+                </ul>
+            </div>
+
+            <div class="footer-block">
+                <h3>Về Chúng Tôi</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html"><i class="fa-solid fa-angle-right"></i>Trang Chủ</a></li>
+                    <li><a href="../pages/shop.html"><i class="fa-solid fa-angle-right"></i>Cửa Hàng</a></li>
+                    <li><a href="../pages/news.html"><i class="fa-solid fa-angle-right"></i>Tin Tức</a></li>
+                    <li><a href="../pages/contact.html"><i class="fa-solid fa-angle-right"></i>Liên Hệ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-block">
+                <h3>Liên hệ</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> 55 Giải Phóng, Hà Nội</li>
+                    <li><i class="fa-solid fa-phone"></i> 090 123 4567</li>
+                    <li><i class="fa-solid fa-envelope"></i> contact@4dreamer.com</li>
+                </ul>
+
+                <div class="payment-partners">
+                    <p class="pay-title">Chấp nhận thanh toán:</p>
+                    <div class="pay-icons">
+                        <i class="fa-brands fa-cc-visa" title="Visa"></i>
+                        <i class="fa-brands fa-cc-mastercard" title="MasterCard"></i>
+                        <i class="fa-solid fa-wallet" title="Tiền mặt/Chuyển khoản"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright"><p>&copy; 2025 4DreamerCoffee. All rights reserved.</p></div>
+    </footer>
+    <script src="../js/toast.js"></script>
+    <script src="../js/news-pagination.js"></script>
+    <script>
+    // Handle newsletter subscription
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            toast.success('Cảm ơn bạn! Chúng tôi sẽ phản hồi với bạn một cách sớm nhất.');
+            this.reset();
+        });
+    }
+
+    function checkLoginStatus() {
+        const token = localStorage.getItem('token');
+        const user = localStorage.getItem('user');
+        const authButtons = document.getElementById('auth-buttons');
+        const userInfo = document.getElementById('user-info');
+        
+        if (token && user) {
+            try {
+                const userData = JSON.parse(user);
+
+                if (authButtons) authButtons.style.display = 'none';
+                if (userInfo) userInfo.style.display = 'flex';
+
+                const initialEl = document.getElementById('user-initial');
+                const nameEl = document.getElementById('user-name');
+                if (initialEl) initialEl.textContent = userData.name.charAt(0).toUpperCase();
+                if (nameEl) nameEl.textContent = userData.name;
+            } catch (e) {
+                console.error('Error parsing user data:', e);
+                authButtons.style.display = 'flex';
+                userInfo.style.display = 'none';
+            }
+        } else {
+
+            if (authButtons) authButtons.style.display = 'flex';
+            if (userInfo) userInfo.style.display = 'none';
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkLoginStatus);
+    } else {
+        checkLoginStatus();
+    }
+
+    setTimeout(checkLoginStatus, 100);
+
+    function logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        toast.success('Đã đăng xuất!');
+        setTimeout(() => {
+            window.location.href = '../index.html';
+        }, 1000);
+    }
+    </script>
+</body>
+</html>
